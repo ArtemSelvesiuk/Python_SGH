@@ -1,4 +1,4 @@
-import math
+import math       # to catch NaN and inf
 from datetime import datetime, date
 
 # --- Exception -------------------------------------------------------------------------------------
@@ -51,8 +51,11 @@ class AccountTransaction:
     TRANSFER_IN = 'TRANSFER_IN'
     TRANSFER_OUT = 'TRANSFER_OUT'
     INTEREST = 'INTEREST'
+    ALLOWED_TYPES = (DEPOSIT, WITHDRAW, TRANSFER_IN, TRANSFER_OUT, INTEREST)
 
     def __init__(self, account_id, trans_type, amount, balance_after, currency, description=''):
+        if trans_type not in AccountTransaction.ALLOWED_TYPES:       # check for trans type
+            raise ValueError(f"Unknown transaction type {trans_type!r}")
         AccountTransaction.last_id += 1
         self.id = AccountTransaction.last_id
         self.account_id = account_id
